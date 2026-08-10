@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>bai3</title>
+</head>
+<body>
+<h2>bai3</h2>
+<script>
+    function lanamnhuan(nam){
+        return (nam%4===0 && nam%100!==0 )||(nam %400===0);
+    }
+    function tinh_so_ngay(chuoiNhap){
+
+        let mang =chuoiNhap.split('/');
+        if (mang.length!==2){
+            return "khong hop le";
+        }
+        let thang=parseInt(mang[0]);
+        let  nam= parseInt(mang[1]);
+
+
+        if (isNaN(thang)||isNaN(nam)|| thang<1|| thang>12|| nam<=0) {
+            return "khong dung nam thang";
+        }
+            let  soNgay=0;
+            if (thang===2){
+                if (lanamnhuan(nam)){
+                    soNgay =29;
+                } else {
+                    soNgay=28;
+                }
+            }else if (thang===4||thang===6||thang===9||thang===11){
+                soNgay=30;
+            } else {
+                soNgay =31;
+            }
+            return soNgay;
+    }
+    console.log(tinh_so_ngay("01/2020"));
+    console.log(tinh_so_ngay("02/2020"));
+    console.log(tinh_so_ngay("02/2019"));
+    console.log(tinh_so_ngay("13/2020"));
+    console.log(tinh_so_ngay("abc/2020"));
+</script>
+</body>
+</html>

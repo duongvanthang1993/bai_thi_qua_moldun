@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>bai4</title>
+</head>
+<body>
+<h2>bai4</h2>
+<script>
+    class CongNhan {
+        constructor(stt, hovaten, ngaysinh, diachi, luong, chucvu) {
+            this.stt = stt;
+            this.hovaten = hovaten;
+            this.ngaysinh = ngaysinh;
+            this.diachi = diachi;
+            this.luong = luong;
+            this.chucvu = chucvu;
+        }
+    }
+
+    let cn1 = new CongNhan(1, "Đào Bảo Nam", "11-11-1999", "Huế", 2000, "Công Nhân");
+    let cn2 = new CongNhan(2, "Trương Văn Kỳ", "11-11-1997", "Quảng Nam", 2000, "Giám đốc");
+    let cn3 = new CongNhan(3, "Đõ Hải Anh", "11-11-1998", "Đà Nẵng", 2000, "Trưởng Phòng");
+    let cn4 = new CongNhan(4, "Nguyễn Tất Thắng", "11-11-1998", "Đà Nẵng", 2000, "Chủ Tích")
+    let danhSachCongNhan = [cn1, cn2, cn3, cn4];
+    danhSachCongNhan.sort((a, b) => a.hovaten.localeCompare(b.hovaten));
+    danhSachCongNhan.forEach((cn, index) => {
+        cn.stt = index + 1;
+    });
+    console.log(danhSachCongNhan);
+</script>
+
+</body>
+</html>

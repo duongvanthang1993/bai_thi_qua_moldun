@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>bai1</title>
+</head>
+<body>
+<h2>
+    bai so 1
+</h2>
+<script>
+    let nInput = prompt("nhập số lương phân tử n<=50");
+    let n = parseInt(nInput);
+    if (isNaN(n) || n <= 0 || n > 50) {
+        alert("loi so phgan t phải từ 0den 50");
+    } else {
+        let arr = [];
+        for (let i = 0; i < n; i++) {
+            let val = prompt(`nhap phan tu thu ${i + 1}`);
+            arr.push(parseInt(val));
+        }
+        console.log("Danh sach phan tu mang", arr);
+        let so_chia_het_cho3 = arr.filter(x => x % 3 === 0);
+        let thongbao = `Danh Sach mang [${arr.join(',')}]\n`;
+        if (so_chia_het_cho3.length>0){
+            let  tong=so_chia_het_cho3.reduce((sum,val)=>sum+val,0);
+            let  trung_binh_cong=tong/so_chia_het_cho3.length;
+            thongbao+=`Trung binh cong chia het cho 3:${trung_binh_cong}`
+        }else {
+            thongbao+=`mang khong chia het cho 3`;
+        }
+        console.log(thongbao);
+        alert(thongbao);
+
+    }
+
+
+</script>
+</body>
+</html>
